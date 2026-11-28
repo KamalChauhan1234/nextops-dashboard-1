@@ -1,0 +1,14 @@
+name: CI
+on:
+  push:
+    branches: [main]
+permissions:
+  id-token: write      # Azure OIDC ke liye zaroori
+  contents: read
+jobs:
+  build:
+    uses: KamalChauhan1234/nextops-ci-templates/.github/workflows/build-push-gitops.yml@main
+    with:
+      image-name: nextops-dashboard
+      gitops-app-path: apps/dashboard/overlays/dev
+    secrets: inherit    # AZURE_CLIENT_ID, TENANT_ID, SUBSCRIPTION_ID, GITOPS_PAT
