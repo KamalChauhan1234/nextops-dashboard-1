@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   build:
-    uses: KamalChauhan1234/nextops-ci-templates/.github/workflows/build-push-gitops.yml@main
+    uses: KamalChauhan1234/nextops-CI-template/.github/workflows/build-push-gitops.yml@main
     with:
       image-name: nextops-dashboard
       gitops-app-path: apps/dashboard/overlays/dev
